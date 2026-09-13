@@ -6,6 +6,7 @@
 # main.py
 
 import sys
+from parser import parse_maze
 import csv
 import heapq
 
@@ -24,3 +25,5 @@ result_file = sys.argv[4]
 if algorithm != "dfs" and algorithm != "bfs" and algorithm != "ucs":
     print("algorithm must be 'dfs', 'bfs' or 'ucs'")
     sys.exit(1)
+
+maze_data = parse_maze(input_file)
