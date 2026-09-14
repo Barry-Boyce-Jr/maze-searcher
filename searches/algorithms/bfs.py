@@ -26,6 +26,7 @@ def bfs(maze_data):
 
     closed = set()
     fringe = deque([root])
+    fringe_states = {root.state}
 
     nodes_expanded = 0
     peak_frontier_size = 0
@@ -35,6 +36,7 @@ def bfs(maze_data):
         peak_frontier_size = max(peak_frontier_size, len(fringe))
 
         node = fringe.popleft()
+        fringe_states.discard(node.state)
 
         #if all goals found, returns dict of actions path, total cost, and metrics. 
         if all_goals_found(node.state, all_goals):
@@ -53,7 +55,9 @@ def bfs(maze_data):
             #adds next possible moves to fringe
             children = expand(node, maze_data)
             for child in children:
-                fringe.append(child)
+                if child.state not in closed and child.state not in fringe_states:
+                    fringe.append(child)
+                    fringe_states.add(child.state)
 
     #search couldn't find all goals
     return {
