@@ -1,0 +1,12 @@
+WIDTH: 11
+HEIGHT: 7
+COST_DEFAULT: 1
+COST_MUD: 5
+COST_WATER: 10
+###########
+#W#..WS...#
+#G#####G#.#
+#...#.WW#.#
+###.#.###.#
+#GW...#...#
+###########
