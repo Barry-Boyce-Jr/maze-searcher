@@ -50,10 +50,9 @@ with open(output_file, "w") as output:
 file_exists = Path(result_file).exists()
 
 #writes to results file
-with open(result_file, "a", newline="") as csvfile:
+with open(result_file, "w", newline="") as csvfile:
     writer = csv.writer(csvfile)
-    if not file_exists:
-        writer.writerow(["algorithm", "nodes_expanded", "max_frontier_size", "total_path_cost"])
+    writer.writerow(["algorithm", "nodes_expanded", "max_frontier_size", "total_path_cost"])
 
     #if no solution cost is none
     if result["total_cost"] is not None:
