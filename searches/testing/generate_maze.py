@@ -1,4 +1,4 @@
-#generate_maze.cpp (created by Dr. Schwesinger) directly translated to generate_maze.py using Claude AI
+#generate_maze.cpp (created by Dr. Schwesinger) directly translated to generate_maze.py using Claude AI for testing
 
 import sys
 import random
